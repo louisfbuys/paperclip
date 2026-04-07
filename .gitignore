@@ -32,6 +32,9 @@ server/src/**/*.d.ts
 server/src/**/*.d.ts.map
 tmp/
 
+# Google OAuth secrets
+client_secret_*.json
+
 # Editor / tool temp files
 *.tmp
 .vscode/

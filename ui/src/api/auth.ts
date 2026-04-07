@@ -68,6 +68,27 @@ export const authApi = {
     await authPost("/sign-up/email", input);
   },
 
+  signInSocial: async (provider: "google" | "github") => {
+    const callbackURL = new URLSearchParams(window.location.search).get("next") || "/";
+    const res = await fetch("/api/auth/sign-in/social", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ provider, callbackURL }),
+      redirect: "manual",
+    });
+    if (res.type === "opaqueredirect" || (res.status >= 300 && res.status < 400)) {
+      window.location.href = res.headers.get("Location") ?? "/";
+      return;
+    }
+    const payload = await res.json().catch(() => null) as { url?: string; error?: string } | null;
+    if (payload?.url) {
+      window.location.href = payload.url;
+      return;
+    }
+    throw new Error(payload?.error ?? "Social sign-in failed");
+  },
+
   signOut: async () => {
     await authPost("/sign-out", {});
   },

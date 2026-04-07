@@ -74,6 +74,10 @@ export function healthRoutes(
       });
     }
 
+    const authProviders: string[] = [];
+    if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) authProviders.push("google");
+    if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) authProviders.push("github");
+
     res.json({
       status: "ok",
       version: serverVersion,
@@ -85,6 +89,7 @@ export function healthRoutes(
       features: {
         companyDeletionEnabled: opts.companyDeletionEnabled,
       },
+      ...(authProviders.length > 0 ? { authProviders } : {}),
       ...(devServer ? { devServer } : {}),
     });
   });
