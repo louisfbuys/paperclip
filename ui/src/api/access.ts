@@ -158,4 +158,7 @@ export const accessApi = {
 
   cancelCliAuthChallenge: (id: string, token: string) =>
     api.post<{ cancelled: boolean; status: string }>(`/cli-auth/challenges/${id}/cancel`, { token }),
+
+  getMyCapabilities: (companyId: string) =>
+    api.get<{ canAssignTasks: boolean }>(`/companies/${companyId}/me/capabilities`),
 };

@@ -2914,6 +2914,22 @@ export function accessRoutes(
     }
   );
 
+  router.get("/companies/:companyId/me/capabilities", async (req, res) => {
+    const companyId = req.params.companyId as string;
+    assertCompanyAccess(req, companyId);
+
+    let canAssignTasks = false;
+    if (req.actor.type === "board") {
+      if (isLocalImplicit(req) || req.actor.isInstanceAdmin) {
+        canAssignTasks = true;
+      } else if (req.actor.userId) {
+        canAssignTasks = await access.canUser(companyId, req.actor.userId, "tasks:assign");
+      }
+    }
+
+    res.json({ canAssignTasks });
+  });
+
   router.get("/companies/:companyId/members", async (req, res) => {
     const companyId = req.params.companyId as string;
     await assertCompanyPermission(req, companyId, "users:manage_permissions");
