@@ -1014,6 +1014,7 @@ export function issueRoutes(db: Db, storage: StorageService) {
         entityId: issue.id,
         details: {
           commentId: comment.id,
+          body: comment.body,
           bodySnippet: comment.body.slice(0, 120),
           identifier: issue.identifier,
           issueTitle: issue.title,
@@ -1408,6 +1409,7 @@ export function issueRoutes(db: Db, storage: StorageService) {
       entityId: currentIssue.id,
       details: {
         commentId: comment.id,
+        body: comment.body,
         bodySnippet: comment.body.slice(0, 120),
         identifier: currentIssue.identifier,
         issueTitle: currentIssue.title,
